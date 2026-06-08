@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caderno de Ferramentas do Gerente Regional – Assaí</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #2B3CA8;
+    --blue-dark: #1E2D80;
+    --blue-light: #EEF1FF;
+    --orange: #F5A623;
+    --orange-dark: #E08800;
+    --gray-bg: #F4F4F4;
+    --gray-border: #E0E0E0;
+    --gray-text: #666;
+    --gray-label: #999;
+    --white: #FFFFFF;
+    --dark: #1A1A2E;
+    --tag-bg: #EBEBEB;
+    --tag-text: #444;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--gray-bg);
+    color: var(--dark);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--blue);
+    position: relative;
+    overflow: hidden;
+    padding: 36px 0 48px;
+  }
+  .site-header::after {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    right: 60px; bottom: -100px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .header-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative; z-index: 1;
+  }
+  .header-brand {
+    margin-bottom: 20px;
+  }
+  .header-logo {
+    height: 56px;
+    width: auto;
+    display: block;
+  }
+  .header-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 10px;
+  }
+  .header-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+  .header-title .highlight { color: var(--orange); }
+  .header-sub {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--orange);
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+  .header-intro {
+    border-left: 3px solid rgba(255,255,255,0.25);
+    padding-left: 18px;
+    max-width: 520px;
+  }
+  .header-intro p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+  .header-intro p:last-child { margin-bottom: 0; }
+  .intro-closing {
+    font-weight: 600 !important;
+    color: rgba(255,255,255,0.92) !important;
+  }
+
+  /* ── MAIN WRAPPER ── */
+  .main {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+  }
+
+  /* ── IDENTITY CARD ── */
+  .identity-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .field-group label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray-label);
+    margin-bottom: 8px;
+  }
+  .field-group input {
+    width: 100%;
+    border: 1.5px solid var(--gray-border);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--dark);
+    outline: none;
+    transition: border-color 0.2s;
+    background: var(--white);
+  }
+  .field-group input::placeholder { color: #BDBDBD; }
+  .field-group input:focus { border-color: var(--blue); }
+
+  /* ── TOOL CARD ── */
+  .tool-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+
+  .tool-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .tool-num {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .tool-num.orange { background: var(--orange); }
+  .tool-num.green { background: #2D9B6F; }
+  .tool-num.purple { background: #7B5EA7; }
+  .tool-num.teal { background: #1A8A9B; }
+  .tool-num.red { background: #C0392B; }
+  .tool-num.dark { background: #2C3E50; }
+
+  .tool-title-block h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 3px;
+  }
+  .tool-title-block p {
+    font-size: 12px;
+    color: var(--gray-text);
+    line-height: 1.4;
+  }
+
+  /* ── TAGS ── */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+    cursor: default;
+  }
+
+  /* ── TEXTAREA ── */
+  textarea {
+    width: 100%;
+    border: 1.5px solid var(--gray-border);
+    border-radius: var(--radius-sm);
+    padding: 13px 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--dark);
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.2s;
+    background: var(--white);
+    line-height: 1.6;
+  }
+  textarea::placeholder { color: #BDBDBD; }
+  textarea:focus { border-color: var(--blue); }
+
+  /* ── PRIORITY ROWS ── */
+  .priority-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .priority-row:last-child { margin-bottom: 0; }
+  .p-badge {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 10px;
+    color: var(--white);
+  }
+  .p-badge.p1 { background: var(--blue); }
+  .p-badge.p2 { background: var(--orange); }
+  .p-badge.p3 { background: #2D9B6F; }
+  .priority-row textarea { min-height: 52px; }
+
+  /* ── DETAIL GRID ── */
+  .detail-section { margin-bottom: 24px; }
+  .detail-section:last-child { margin-bottom: 0; }
+  .detail-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray-label);
+    margin-bottom: 10px;
+  }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  .detail-col label {
+    display: block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #BDBDBD;
+    margin-bottom: 6px;
+  }
+  .detail-col textarea { min-height: 68px; font-size: 12px; }
+
+  /* ── TWO COL CARDS ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  /* ── COUNTER BAR ── */
+  .counter-bar {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+  }
+  .counter-text {
+    font-size: 12px;
+    color: var(--gray-text);
+    font-weight: 500;
+  }
+  .counter-text span {
+    font-weight: 700;
+    color: var(--blue);
+  }
+
+  /* ── SUBMIT AREA ── */
+  .submit-area {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px;
+    text-align: center;
+  }
+  .submit-note {
+    font-size: 13px;
+    color: var(--gray-text);
+    margin-bottom: 20px;
+  }
+  .btn-print {
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 14px 32px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+  }
+  .btn-print:hover { background: var(--blue-dark); }
+  .btn-print svg { width: 18px; height: 18px; }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 11px;
+    color: var(--gray-label);
+  }
+  .site-footer a { color: var(--blue); text-decoration: none; font-weight: 500; }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; }
+    .site-header { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .tool-num { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .p-badge { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .tag { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .btn-print { display: none; }
+    .main { padding-top: 16px; }
+    .tool-card, .identity-card, .counter-bar, .submit-area { page-break-inside: avoid; }
+    @page { size: A4; margin: 14mm; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <img src="data:image/png;base64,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" alt="Formação de Gerentes Regionais" class="header-logo">
+    </div>
+    <p class="header-eyebrow">Formação de Gerentes Regionais</p>
+    <h1 class="header-title">Caderno de <span class="highlight">Ferramentas</span><br>do Gerente Regional</h1>
+    <p class="header-sub">Da reflexão à ação</p>
+    <div class="header-intro">
+      <p>Ao longo desta jornada, discutimos tendências, desafios e transformações que estão impactando o varejo-atacarejo, a liderança e a forma como geramos resultados.</p>
+      <p>Mas conhecimento só gera valor quando se transforma em ação. Por isso, este caderno foi construído para apoiar você na tradução dos aprendizados para a realidade da sua regional.</p>
+      <p>Aqui você encontrará ferramentas práticas para ampliar sua visão estratégica, analisar indicadores, identificar oportunidades, desenvolver seus gerentes e transformar conversas do dia a dia em momentos de reflexão, aprendizado e evolução.</p>
+      <p>Algumas ferramentas foram desenhadas para apoiar sua própria análise e tomada de decisão como Gerente Regional. Outras foram criadas para serem utilizadas junto aos Gerentes de Loja, fortalecendo o papel da liderança como agente de desenvolvimento, alinhamento e construção de resultados sustentáveis.</p>
+      <p>Mais do que encontrar respostas prontas, o objetivo deste material é apoiar você na construção de perguntas melhores. Perguntas que ampliam a visão. Perguntas que desafiam o status quo. Perguntas que ajudam a transformar indicadores em ações e ações em resultados.</p>
+      <p>Use este material como um guia de conversa, reflexão e desenvolvimento. Porque grandes resultados não nascem apenas da execução. Eles nascem da capacidade de observar, conectar, aprender e agir de forma cada vez mais estratégica.</p>
+      <p>Seu papel não é apenas garantir a operação das lojas. É desenvolver líderes, fortalecer o ecossistema da sua regional e preparar o negócio para o futuro.</p>
+      <p class="intro-closing">Bom trabalho e boas conversas.</p>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- IDENTIDADE -->
+  <div class="identity-card">
+    <div class="field-group">
+      <label>Nome Completo</label>
+      <input type="text" placeholder="Seu nome">
+    </div>
+    <div class="field-group">
+      <label>Regional</label>
+      <input type="text" placeholder="Ex: Regional Sul">
+    </div>
+  </div>
+
+  <!-- 01 -->
+  <div class="tool-card">
+    <div class="tool-header">
+      <div class="tool-num">1</div>
+      <div class="tool-title-block">
+        <h2>Como Está a Sua Imagem Digital Hoje?</h2>
+        <p>Parte 1 – Avaliação de consumidores. Verifique como está sua loja no momento.</p>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag">Qual sua nota atual?</span>
+      <span class="tag">Quantidade de avaliações</span>
+      <span class="tag">Pontos fortes</span>
+      <span class="tag">Pontos fracos</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+      <div>
+        <div class="detail-label" style="margin-bottom:6px;">Nota atual no Google</div>
+        <textarea rows="1" placeholder="Ex: 4,3" style="min-height:44px;"></textarea>
+      </div>
+      <div>
+        <div class="detail-label" style="margin-bottom:6px;">Quantidade de avaliações</div>
+        <textarea rows="1" placeholder="Ex: 1.240 avaliações" style="min-height:44px;"></textarea>
+      </div>
+    </div>
+
+    <div class="detail-label">3 Temas Mais Relevantes nas Críticas do Google</div>
+    <div style="margin-bottom:10px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:6px;">
+        <div><label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">Tema</label><textarea rows="1" placeholder="Tema 1" style="min-height:40px;font-size:12px;"></textarea></div>
+        <div><label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">Pontos Fortes</label><textarea rows="1" placeholder="O que elogiam..." style="min-height:40px;font-size:12px;"></textarea></div>
+        <div><label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">O que corrigir?</label><textarea rows="1" placeholder="Ação proposta..." style="min-height:40px;font-size:12px;"></textarea></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:6px;">
+        <textarea rows="1" placeholder="Tema 2" style="min-height:40px;font-size:12px;"></textarea>
+        <textarea rows="1" placeholder="" style="min-height:40px;font-size:12px;"></textarea>
+        <textarea rows="1" placeholder="" style="min-height:40px;font-size:12px;"></textarea>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+        <textarea rows="1" placeholder="Tema 3" style="min-height:40px;font-size:12px;"></textarea>
+        <textarea rows="1" placeholder="" style="min-height:40px;font-size:12px;"></textarea>
+        <textarea rows="1" placeholder="" style="min-height:40px;font-size:12px;"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="tool-card">
+    <div class="tool-header">
+      <div class="tool-num orange">2</div>
+      <div class="tool-title-block">
+        <h2>Como Sua Loja Aparece Para as IAs?</h2>
+        <p>Parte 2 – Teste as perguntas abaixo no Google e no ChatGPT e registre os resultados.</p>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag">Google</span>
+      <span class="tag">ChatGPT</span>
+      <span class="tag">Supermercado mais barato</span>
+      <span class="tag">Supermercado mais completo</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div>
+        <div class="detail-label" style="margin-bottom:8px;">🔍 Google</div>
+        <div style="margin-bottom:10px;">
+          <p style="font-size:12px;color:#555;font-style:italic;margin-bottom:6px;">"Qual o supermercado mais BARATO próximo a mim?"</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px;">
+            <div><label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">Aparece?</label><textarea rows="1" placeholder="Sim / Não" style="min-height:40px;font-size:12px;"></textarea></div>
+            <div><label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">Posição</label><textarea rows="1" placeholder="1 / 2 / 3..." style="min-height:40px;font-size:12px;"></textarea></div>
+          </div>
+          <textarea rows="2" placeholder="Como é reconhecido?" style="min-height:52px;font-size:12px;"></textarea>
+        </div>
+        <div style="border-top:1px solid #F0F0F0;padding-top:10px;margin-bottom:10px;">
+          <p style="font-size:12px;color:#555;font-style:italic;margin-bottom:6px;">"Qual o supermercado mais COMPLETO próximo a mim?"</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px;">
+            <textarea rows="1" placeholder="Sim / Não" style="min-height:40px;font-size:12px;"></textarea>
+            <textarea rows="1" placeholder="1 / 2 / 3..." style="min-height:40px;font-size:12px;"></textarea>
+          </div>
+          <textarea rows="2" placeholder="Como é reconhecido?" style="min-height:52px;font-size:12px;"></textarea>
+        </div>
+      </div>
+      <div>
+        <div class="detail-label" style="margin-bottom:8px;">🤖 ChatGPT</div>
+        <div style="margin-bottom:10px;">
+          <p style="font-size:12px;color:#555;font-style:italic;margin-bottom:6px;">"Qual o supermercado mais BARATO da cidade/bairro de..."</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px;">
+            <div><label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">Aparece?</label><textarea rows="1" placeholder="Sim / Não" style="min-height:40px;font-size:12px;"></textarea></div>
+            <div><label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">Posição</label><textarea rows="1" placeholder="1 / 2 / 3..." style="min-height:40px;font-size:12px;"></textarea></div>
+          </div>
+          <textarea rows="2" placeholder="Como é reconhecido?" style="min-height:52px;font-size:12px;"></textarea>
+        </div>
+        <div style="border-top:1px solid #F0F0F0;padding-top:10px;">
+          <p style="font-size:12px;color:#555;font-style:italic;margin-bottom:6px;">"Qual o supermercado mais COMPLETO da cidade/bairro de..."</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px;">
+            <textarea rows="1" placeholder="Sim / Não" style="min-height:40px;font-size:12px;"></textarea>
+            <textarea rows="1" placeholder="1 / 2 / 3..." style="min-height:40px;font-size:12px;"></textarea>
+          </div>
+          <textarea rows="2" placeholder="Como é reconhecido?" style="min-height:52px;font-size:12px;"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="tool-card">
+    <div class="tool-header">
+      <div class="tool-num green">3</div>
+      <div class="tool-title-block">
+        <h2>As 5 Forças da Loja Física</h2>
+        <p>O que a loja pode oferecer ao cliente que a visita hoje?</p>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag">Confiar</span>
+      <span class="tag">Resolver</span>
+      <span class="tag">Pertencer</span>
+      <span class="tag">Sentir</span>
+      <span class="tag">Descobrir</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+
+      <div style="border:1.5px solid #E0E0E0;border-radius:8px;padding:14px;">
+        <div style="font-size:12px;font-weight:700;color:#1A6B9A;margin-bottom:2px;">CONFIAR</div>
+        <div style="font-size:10px;color:#999;margin-bottom:10px;">Accountability · Transparência · Consistência</div>
+        <div style="margin-bottom:8px;">
+          <label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">Qual nossa força?</label>
+          <textarea placeholder="Nossa força nesse tema..." style="min-height:56px;font-size:12px;"></textarea>
+        </div>
+        <label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">O que podemos melhorar?</label>
+        <textarea placeholder="Oportunidade de melhoria..." style="min-height:56px;font-size:12px;"></textarea>
+      </div>
+
+      <div style="border:1.5px solid #E0E0E0;border-radius:8px;padding:14px;">
+        <div style="font-size:12px;font-weight:700;color:#1D7A45;margin-bottom:2px;">RESOLVER</div>
+        <div style="font-size:10px;color:#999;margin-bottom:10px;">Operação · Agilidade · Solução</div>
+        <div style="margin-bottom:8px;">
+          <label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">Qual nossa força?</label>
+          <textarea placeholder="Nossa força nesse tema..." style="min-height:56px;font-size:12px;"></textarea>
+        </div>
+        <label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">O que podemos melhorar?</label>
+        <textarea placeholder="Oportunidade de melhoria..." style="min-height:56px;font-size:12px;"></textarea>
+      </div>
+
+      <div style="border:1.5px solid #E0E0E0;border-radius:8px;padding:14px;">
+        <div style="font-size:12px;font-weight:700;color:#7B3FA5;margin-bottom:2px;">PERTENCER</div>
+        <div style="font-size:10px;color:#999;margin-bottom:10px;">Conexão · Comunidade · Hospitalidade</div>
+        <div style="margin-bottom:8px;">
+          <label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">Qual nossa força?</label>
+          <textarea placeholder="Nossa força nesse tema..." style="min-height:56px;font-size:12px;"></textarea>
+        </div>
+        <label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">O que podemos melhorar?</label>
+        <textarea placeholder="Oportunidade de melhoria..." style="min-height:56px;font-size:12px;"></textarea>
+      </div>
+
+      <div style="border:1.5px solid #E0E0E0;border-radius:8px;padding:14px;">
+        <div style="font-size:12px;font-weight:700;color:#C8102E;margin-bottom:2px;">SENTIR</div>
+        <div style="font-size:10px;color:#999;margin-bottom:10px;">Experiência · Atmosfera · Ritual</div>
+        <div style="margin-bottom:8px;">
+          <label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">Qual nossa força?</label>
+          <textarea placeholder="Nossa força nesse tema..." style="min-height:56px;font-size:12px;"></textarea>
+        </div>
+        <label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">O que podemos melhorar?</label>
+        <textarea placeholder="Oportunidade de melhoria..." style="min-height:56px;font-size:12px;"></textarea>
+      </div>
+
+      <div style="border:1.5px solid #E0E0E0;border-radius:8px;padding:14px;grid-column:1/-1;">
+        <div style="font-size:12px;font-weight:700;color:#B57B00;margin-bottom:2px;">DESCOBRIR</div>
+        <div style="font-size:10px;color:#999;margin-bottom:10px;">Curadoria · Orientação · Expertise</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">Qual nossa força?</label>
+            <textarea placeholder="Nossa força nesse tema..." style="min-height:56px;font-size:12px;"></textarea>
+          </div>
+          <div>
+            <label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">O que podemos melhorar?</label>
+            <textarea placeholder="Oportunidade de melhoria..." style="min-height:56px;font-size:12px;"></textarea>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="tool-card">
+    <div class="tool-header">
+      <div class="tool-num purple">4</div>
+      <div class="tool-title-block">
+        <h2>Análise Pivot</h2>
+        <p>Qual seu maior desafio? Quais forças o impedem? Quais são os esforços necessários?</p>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag">Problema</span>
+      <span class="tag">Impacto</span>
+      <span class="tag">Visão</span>
+      <span class="tag">Obstáculo</span>
+      <span class="tag">Tratamento</span>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:10px;">
+
+      <div style="display:grid;grid-template-columns:110px 1fr;border:1.5px solid #E0E0E0;border-radius:8px;overflow:hidden;">
+        <div style="background:#1C1C1E;padding:14px 12px;display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-size:13px;font-weight:700;color:#F5A623;letter-spacing:0.5px;">PROBLEMA</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:2px;line-height:1.3;">Defina o desafio atual</div>
+        </div>
+        <div style="padding:10px 14px;background:white;">
+          <textarea placeholder="Descreva o problema de forma clara e objetiva..." style="min-height:52px;border:none;padding:0;font-size:13px;resize:none;" onfocus="this.style.borderColor='transparent'"></textarea>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:110px 1fr;border:1.5px solid #E0E0E0;border-radius:8px;overflow:hidden;">
+        <div style="background:#2B3CA8;padding:14px 12px;display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-size:13px;font-weight:700;color:white;letter-spacing:0.5px;">IMPACTO</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.6);margin-top:2px;line-height:1.3;">Número ou status atual</div>
+        </div>
+        <div style="padding:10px 14px;background:white;">
+          <textarea placeholder="Qual o indicador afetado? Qual o valor atual?" style="min-height:52px;border:none;padding:0;font-size:13px;resize:none;"></textarea>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:110px 1fr;border:1.5px solid #E0E0E0;border-radius:8px;overflow:hidden;">
+        <div style="background:#1A6B9A;padding:14px 12px;display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-size:13px;font-weight:700;color:white;letter-spacing:0.5px;">VISÃO</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.6);margin-top:2px;line-height:1.3;">Onde deveria estar?</div>
+        </div>
+        <div style="padding:10px 14px;background:white;">
+          <textarea placeholder="Qual seria o resultado esperado? Qual a meta?" style="min-height:52px;border:none;padding:0;font-size:13px;resize:none;"></textarea>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:110px 1fr;border:1.5px solid #E0E0E0;border-radius:8px;overflow:hidden;">
+        <div style="background:#C8102E;padding:14px 12px;display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-size:13px;font-weight:700;color:white;letter-spacing:0.5px;">OBSTÁCULO</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.6);margin-top:2px;line-height:1.3;">O que criou o problema?</div>
+        </div>
+        <div style="padding:10px 14px;background:white;">
+          <textarea placeholder="Quais fatores internos ou externos causaram isso?" style="min-height:52px;border:none;padding:0;font-size:13px;resize:none;"></textarea>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:110px 1fr;border:1.5px solid #E0E0E0;border-radius:8px;overflow:hidden;">
+        <div style="background:#1D7A45;padding:14px 12px;display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-size:13px;font-weight:700;color:#AFECC8;letter-spacing:0.5px;">TRATAMENTO</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.6);margin-top:2px;line-height:1.3;">O que pode ser feito?</div>
+        </div>
+        <div style="padding:10px 14px;background:white;">
+          <textarea placeholder="Quais ações concretas podem ser tomadas?" style="min-height:52px;border:none;padding:0;font-size:13px;resize:none;"></textarea>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 05 -->
+  <div class="tool-card">
+    <div class="tool-header">
+      <div class="tool-num teal">5</div>
+      <div class="tool-title-block">
+        <h2>Funil de Vendas do Varejo Físico</h2>
+        <p>Se a venda está caindo, o que de fato está sendo impactado?</p>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag">Passantes</span>
+      <span class="tag">Estacionamento</span>
+      <span class="tag">Entrantes</span>
+      <span class="tag">Em fila</span>
+      <span class="tag">Compraram</span>
+      <span class="tag">Fidelizados</span>
+    </div>
+
+    <div style="background:#FFFBEA;border:1.5px solid #F5E080;border-radius:8px;padding:14px 16px;margin-bottom:16px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#999;margin-bottom:8px;">Instruções</div>
+      <ol style="padding-left:18px;font-size:12px;color:#555;line-height:1.9;">
+        <li>Realize as anotações por no mínimo 60 minutos, em horário de bom movimento.</li>
+        <li>Após a contagem, registre o número final de cada ponto da jornada.</li>
+        <li>Calcule as taxas de conversão entre cada etapa.</li>
+        <li>Identifique o que pode ser feito em cada situação para melhoria contínua.</li>
+        <li>Repita a operação quantas vezes achar necessário.</li>
+      </ol>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr>
+            <th style="font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#BDBDBD;text-align:left;padding:0 10px 10px 0;border-bottom:2px solid #E0E0E0;">Etapa da Jornada</th>
+            <th style="font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#BDBDBD;text-align:left;padding:0 10px 10px;border-bottom:2px solid #E0E0E0;">Registro (Qtd)</th>
+            <th style="font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#BDBDBD;text-align:left;padding:0 10px 10px;border-bottom:2px solid #E0E0E0;">Conversão (%)</th>
+            <th style="font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#BDBDBD;text-align:left;padding:0 0 10px 10px;border-bottom:2px solid #E0E0E0;">Ações de Melhoria</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:8px 10px 8px 0;border-bottom:1px solid #F0F0F0;font-size:13px;font-weight:600;">1. Passantes (rua)</td>
+            <td style="padding:8px 10px;border-bottom:1px solid #F0F0F0;"><textarea style="min-height:38px;font-size:12px;padding:6px 10px;" placeholder="—"></textarea></td>
+            <td style="padding:8px 10px;border-bottom:1px solid #F0F0F0;"><textarea style="min-height:38px;font-size:12px;padding:6px 10px;" placeholder="—"></textarea></td>
+            <td style="padding:8px 0 8px 10px;border-bottom:1px solid #F0F0F0;"><textarea style="min-height:38px;font-size:12px;padding:6px 10px;" placeholder="Ex.: sinalização"></textarea></td>
+          </tr>
+          <tr>
+            <td style="padding:8px 10px 8px 0;border-bottom:1px solid #F0F0F0;font-size:13px;font-weight:600;">2. Estacionamento</td>
+            <td style="padding:8px 10px;border-bottom:1px solid #F0F0F0;"><textarea style="min-height:38px;font-size:12px;padding:6px 10px;" placeholder="—"></textarea></td>
+            <td style="padding:8px 10px;border-bottom:1px solid #F0F0F0;"><textarea style="min-height:38px;font-size:12px;padding:6px 10px;" placeholder="—"></textarea></td>
+            <td style="padding:8px 0 8px 10px;border-bottom:1px solid #F0F0F0;"><textarea style="min-height:38px;font-size:12px;padding:6px 10px;" placeholder=""></textarea></td>
+          </tr>
+          <tr>
+            <td style="padding:8px 10px 8px 0;border-bottom:1px solid #F0F0F0;font-size:13px;font-weight:600;">3. Entrantes</td>
+            <td style="padding:8px 10px;border-bottom:1px solid #F0F0F0;"><textarea style="min-height:38px;font-size:12px;padding:6px 10px;" placeholder="—"></textarea></td>
+            <td style="padding:8px 10px;border-bottom:1px solid #F0F0F0;"><textarea style="min-height:38px;font-size:12px;padding:6px 10px;" placeholder="—"></textarea></td>
+            <td style="padding:8px 0 8px 10px;border-bottom:1px solid #F0F0F0;"><textarea style="min-height:38px;font-size:12px;padding:6px 10px;" placeholder=""></textarea></td>
+          </tr>
+          <tr>
+            <td style="padding:8px 10px 8px 0;border-bottom:1px solid #F0F0F0;font-size:13px;font-weight:600;">4. Em fila</td>
+            <td style="padding:8px 10px;border-bottom:1px solid #F0F0F0;"><textarea style="min-height:38px;font-size:12px;padding:6px 10px;" placeholder="—"></textarea></td>
+            <td style="padding:8px 10px;border-bottom:1px solid #F0F0F0;"><textarea style="min-height:38px;font-size:12px;padding:6px 10px;" placeholder="—"></textarea></td>
+            <td style="padding:8px 0 8px 10px;border-bottom:1px solid #F0F0F0;"><textarea style="min-height:38px;font-size:12px;padding:6px 10px;" placeholder=""></textarea></td>
+          </tr>
+          <tr>
+            <td style="padding:8px 10px 8px 0;border-bottom:1px solid #F0F0F0;font-size:13px;font-weight:600;">5. Compraram</td>
+            <td style="padding:8px 10px;border-bottom:1px solid #F0F0F0;"><textarea style="min-height:38px;font-size:12px;padding:6px 10px;" placeholder="—"></textarea></td>
+            <td style="padding:8px 10px;border-bottom:1px solid #F0F0F0;"><textarea style="min-height:38px;font-size:12px;padding:6px 10px;" placeholder="—"></textarea></td>
+            <td style="padding:8px 0 8px 10px;border-bottom:1px solid #F0F0F0;"><textarea style="min-height:38px;font-size:12px;padding:6px 10px;" placeholder=""></textarea></td>
+          </tr>
+          <tr>
+            <td style="padding:8px 10px 8px 0;font-size:13px;font-weight:600;">6. Fidelizados</td>
+            <td style="padding:8px 10px;"><textarea style="min-height:38px;font-size:12px;padding:6px 10px;" placeholder="—"></textarea></td>
+            <td style="padding:8px 10px;"><textarea style="min-height:38px;font-size:12px;padding:6px 10px;" placeholder="—"></textarea></td>
+            <td style="padding:8px 0 8px 10px;"><textarea style="min-height:38px;font-size:12px;padding:6px 10px;" placeholder=""></textarea></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 06 + 07 side by side -->
+  <div class="two-col">
+
+    <div class="tool-card" style="margin-bottom:0;">
+      <div class="tool-header">
+        <div class="tool-num red">6</div>
+        <div class="tool-title-block">
+          <h2>ELO do Ecossistema</h2>
+          <p>Essência, Ligações Estratégicas e Oportunidades de Mercado.</p>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Manter</span>
+        <span class="tag">Reduzir</span>
+        <span class="tag">Ampliar</span>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <span style="background:#D4EDDA;color:#1D7A45;font-size:10px;font-weight:700;padding:2px 10px;border-radius:20px;letter-spacing:0.5px;">MANTER</span>
+          <span style="font-size:11px;color:#999;">Parceiros fundamentais</span>
+        </div>
+        <textarea placeholder="Liste os parceiros que não podem ser alterados..." style="min-height:68px;font-size:12px;"></textarea>
+        <div style="font-size:11px;color:#999;margin-top:6px;">Quanto recuperar mensalmente?</div>
+        <textarea placeholder="R$ ___________" style="min-height:38px;font-size:12px;margin-top:4px;"></textarea>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <span style="background:#FAEBEE;color:#C8102E;font-size:10px;font-weight:700;padding:2px 10px;border-radius:20px;letter-spacing:0.5px;">REDUZIR</span>
+          <span style="font-size:11px;color:#999;">Parceiros a renegociar</span>
+        </div>
+        <textarea placeholder="Parceiros ou contratos passíveis de revisão..." style="min-height:68px;font-size:12px;"></textarea>
+        <div style="font-size:11px;color:#999;margin-top:6px;">É possível mudar?</div>
+        <textarea placeholder="Sim / Não / Parcialmente..." style="min-height:38px;font-size:12px;margin-top:4px;"></textarea>
+      </div>
+
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <span style="background:#EAF1FB;color:#1A6B9A;font-size:10px;font-weight:700;padding:2px 10px;border-radius:20px;letter-spacing:0.5px;">AMPLIAR</span>
+          <span style="font-size:11px;color:#999;">Novos canais</span>
+        </div>
+        <textarea placeholder="Novos parceiros ou canais para aumentar vendas..." style="min-height:68px;font-size:12px;"></textarea>
+        <div style="font-size:11px;color:#999;margin-top:6px;">Quanto ganhar com isso?</div>
+        <textarea placeholder="R$ ___________" style="min-height:38px;font-size:12px;margin-top:4px;"></textarea>
+      </div>
+    </div>
+
+    <div class="tool-card" style="margin-bottom:0;">
+      <div class="tool-header">
+        <div class="tool-num dark">7</div>
+        <div class="tool-title-block">
+          <h2>Ecossistema B2C e B2B</h2>
+          <p>Como o Assaí pode ser mais forte para clientes pessoa física e jurídica?</p>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Serviços</span>
+        <span class="tag">Saúde</span>
+        <span class="tag">Finanças</span>
+        <span class="tag">Logística</span>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#2B3CA8;margin-bottom:8px;">B2C – Pessoa Física</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <div>
+            <label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">Serviços do Cotidiano</label>
+            <textarea placeholder="Lotérica? Correio?..." style="min-height:52px;font-size:11px;"></textarea>
+          </div>
+          <div>
+            <label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">Saúde e Bem-Estar</label>
+            <textarea placeholder="Farmácia? Academia?..." style="min-height:52px;font-size:11px;"></textarea>
+          </div>
+          <div>
+            <label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">Finanças e Pagamentos</label>
+            <textarea placeholder="Cartão próprio?..." style="min-height:52px;font-size:11px;"></textarea>
+          </div>
+          <div>
+            <label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">Lazer e Entretenimento</label>
+            <textarea placeholder="Praça de alimentação?..." style="min-height:52px;font-size:11px;"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div style="border-top:1.5px solid #F0F0F0;padding-top:10px;">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#C8102E;margin-bottom:8px;">B2B – Pessoa Jurídica</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">Crédito e Capital de Giro</label>
+            <textarea placeholder="Como apoiar o B2B?..." style="min-height:52px;font-size:11px;"></textarea>
+          </div>
+          <div>
+            <label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">Logística e Entrega</label>
+            <textarea placeholder="Como facilitar?..." style="min-height:52px;font-size:11px;"></textarea>
+          </div>
+          <div>
+            <label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">Capacitação</label>
+            <textarea placeholder="Que formação o B2B precisa?..." style="min-height:52px;font-size:11px;"></textarea>
+          </div>
+          <div>
+            <label style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#BDBDBD;display:block;margin-bottom:4px;">Gestão e Tecnologia</label>
+            <textarea placeholder="Que soluções oferecer?..." style="min-height:52px;font-size:11px;"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 08 -->
+  <div class="tool-card">
+    <div class="tool-header">
+      <div class="tool-num" style="background:#7B5EA7;">8</div>
+      <div class="tool-title-block">
+        <h2>3 Principais Insights Para o Meu Negócio</h2>
+        <p>Coloque os 3 principais insights e como você irá aplicá-los para melhores resultados.</p>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag">Insight</span>
+      <span class="tag">Comprometimento</span>
+      <span class="tag">Ação</span>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+
+      <div style="border:1.5px solid #E0E0E0;border-radius:8px;overflow:hidden;">
+        <div style="background:#1C1C1E;padding:12px 16px;display:flex;align-items:center;gap:12px;">
+          <span style="font-size:36px;font-weight:800;color:rgba(255,255,255,0.12);line-height:1;">1</span>
+          <div>
+            <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.45);">Insight</div>
+            <div style="font-size:14px;font-weight:700;color:#F5A623;">INSIGHT 1</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;">
+          <div style="padding:14px 16px;border-right:1.5px solid #F0F0F0;">
+            <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#BDBDBD;margin-bottom:6px;">Vou levar para minha loja como insight</div>
+            <textarea placeholder="Descreva o insight que mais impactou você..." style="min-height:72px;font-size:13px;border:none;padding:0;" onfocus="this.style.outline='none'"></textarea>
+          </div>
+          <div style="padding:14px 16px;">
+            <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#BDBDBD;margin-bottom:6px;">E meu compromisso é o de...</div>
+            <textarea placeholder="Qual ação concreta você se compromete a implementar?" style="min-height:72px;font-size:13px;border:none;padding:0;"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div style="border:1.5px solid #E0E0E0;border-radius:8px;overflow:hidden;">
+        <div style="background:#2B3CA8;padding:12px 16px;display:flex;align-items:center;gap:12px;">
+          <span style="font-size:36px;font-weight:800;color:rgba(255,255,255,0.12);line-height:1;">2</span>
+          <div>
+            <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.45);">Insight</div>
+            <div style="font-size:14px;font-weight:700;color:#F5A623;">INSIGHT 2</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;">
+          <div style="padding:14px 16px;border-right:1.5px solid #F0F0F0;">
+            <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#BDBDBD;margin-bottom:6px;">Vou levar para minha loja como insight</div>
+            <textarea placeholder="Descreva o segundo insight mais relevante..." style="min-height:72px;font-size:13px;border:none;padding:0;"></textarea>
+          </div>
+          <div style="padding:14px 16px;">
+            <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#BDBDBD;margin-bottom:6px;">E meu compromisso é o de...</div>
+            <textarea placeholder="Qual ação concreta você se compromete a implementar?" style="min-height:72px;font-size:13px;border:none;padding:0;"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div style="border:1.5px solid #E0E0E0;border-radius:8px;overflow:hidden;">
+        <div style="background:#1D7A45;padding:12px 16px;display:flex;align-items:center;gap:12px;">
+          <span style="font-size:36px;font-weight:800;color:rgba(255,255,255,0.12);line-height:1;">3</span>
+          <div>
+            <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.45);">Insight</div>
+            <div style="font-size:14px;font-weight:700;color:#AFECC8;">INSIGHT 3</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;">
+          <div style="padding:14px 16px;border-right:1.5px solid #F0F0F0;">
+            <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#BDBDBD;margin-bottom:6px;">Vou levar para minha loja como insight</div>
+            <textarea placeholder="Descreva o terceiro insight mais relevante..." style="min-height:72px;font-size:13px;border:none;padding:0;"></textarea>
+          </div>
+          <div style="padding:14px 16px;">
+            <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#BDBDBD;margin-bottom:6px;">E meu compromisso é o de...</div>
+            <textarea placeholder="Qual ação concreta você se compromete a implementar?" style="min-height:72px;font-size:13px;border:none;padding:0;"></textarea>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 09 -->
+  <div class="tool-card">
+    <div class="tool-header">
+      <div class="tool-num orange">9</div>
+      <div class="tool-title-block">
+        <h2>Mensagem Final do Gerente Regional</h2>
+        <p>Qual é a sua principal convicção sobre a regional hoje?</p>
+      </div>
+    </div>
+    <textarea rows="5" placeholder="Em uma ou duas frases, qual é a sua convicção central sobre a regional neste momento? O que você defende com clareza?" style="min-height:120px;"></textarea>
+  </div>
+
+  <!-- COUNTER -->
+  <div class="counter-bar">
+    <span class="counter-text"><span id="counter">0</span> de 9 ferramentas preenchidas</span>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-area">
+    <p class="submit-note">Ao imprimir, seu caderno será registrado em formato para entrega ou arquivo.</p>
+    <button class="btn-print" onclick="window.print()">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+      Imprimir Caderno
+    </button>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  Formação de Gerentes Regionais &nbsp;·&nbsp; <a href="#">Caderno de Ferramentas</a> &nbsp;·&nbsp; Assaí Atacadista
+</footer>
+
+<script>
+  // Counter logic
+  function updateCounter() {
+    const inputs = document.querySelectorAll('input[type="text"], textarea');
+    const toolCards = document.querySelectorAll('.tool-card');
+    let filled = 0;
+    toolCards.forEach(card => {
+      const fields = card.querySelectorAll('input, textarea');
+      let hasContent = false;
+      fields.forEach(f => { if (f.value.trim().length > 0) hasContent = true; });
+      if (hasContent) filled++;
+    });
+    document.getElementById('counter').textContent = filled;
+  }
+  document.addEventListener('input', updateCounter);
+</script>
+
+</body>
+</html>
